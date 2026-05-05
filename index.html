@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>[Your Agency] — Patient Acquisition for LA Private Practices</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#2774AE;--blue-dk:#1a5a8a;--blue-lt:#e8f2fb;--blue-md:#5a9dc7;
+  --white:#fff;--off:#f7f9fc;--g50:#f0f3f7;--g100:#e2e8f0;--g300:#94a3b8;--g500:#64748b;--g600:#475569;--g800:#1e293b;
+  --serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;
+  --r:12px;--rs:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--g800);background:var(--white);line-height:1.6;overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--g100);height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.25rem,4vw,3.5rem)}
+.logo{font-family:var(--serif);font-size:1.3rem;color:var(--g800);letter-spacing:-0.02em;text-decoration:none}
+.logo b{color:var(--blue);font-weight:400}
+.nav-links{display:flex;align-items:center;gap:1.75rem}
+.nav-links a{font-size:0.875rem;font-weight:500;color:var(--g600);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-btn{background:var(--blue);color:#fff;padding:.5rem 1.2rem;border-radius:50px;font-size:.875rem;font-weight:600;text-decoration:none;transition:background .2s,transform .15s}
+.nav-btn:hover{background:var(--blue-dk);transform:translateY(-1px)}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hbg span{display:block;width:22px;height:2px;background:var(--g600);border-radius:2px}
+@media(max-width:700px){.nav-links{display:none}.hbg{display:flex}}
+
+.mmenu{display:none;position:fixed;top:66px;left:0;right:0;background:#fff;border-bottom:1px solid var(--g100);padding:1.25rem 1.5rem;z-index:99;flex-direction:column;gap:.75rem;box-shadow:0 8px 24px rgba(30,41,59,.1)}
+.mmenu.open{display:flex}
+.mmenu a{font-size:.95rem;color:var(--g800);text-decoration:none;font-weight:500;padding:.45rem 0;border-bottom:1px solid var(--g100)}
+.mmenu .mm-cta{border:none;background:var(--blue);color:#fff;text-align:center;padding:.7rem;border-radius:50px;margin-top:.25rem}
+
+section{padding:clamp(4rem,8vw,6.5rem) clamp(1.25rem,4vw,3.5rem)}
+.wrap{max-width:1100px;margin:0 auto}
+.label{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:.65rem}
+h2{font-family:var(--serif);font-size:clamp(1.85rem,3.8vw,2.7rem);line-height:1.18;letter-spacing:-.02em;color:var(--g800)}
+
+#hero{min-height:100vh;background:#f5f8fc;display:flex;align-items:center;padding-top:100px;position:relative;overflow:hidden}
+.hero-bg-circle{position:absolute;width:600px;height:600px;border-radius:50%;background:rgba(39,116,174,.06);top:-80px;right:-150px;pointer-events:none}
+.hero-bg-circle2{position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(39,116,174,.04);bottom:60px;left:-80px;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+@media(max-width:840px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:var(--blue-lt);color:var(--blue-dk);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.35rem .9rem;border-radius:50px;margin-bottom:1.4rem}
+.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+h1{font-family:var(--serif);font-size:clamp(2.3rem,5.2vw,3.8rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:1.2rem}
+h1 em{font-style:italic;color:var(--blue)}
+.hero-sub{font-size:1rem;color:var(--g600);line-height:1.78;margin-bottom:2rem;max-width:480px}
+.btn-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.btn-p{display:inline-flex;align-items:center;gap:.45rem;background:var(--blue);color:#fff;padding:.8rem 1.65rem;border-radius:50px;font-weight:600;font-size:.9rem;text-decoration:none;transition:all .2s;box-shadow:0 4px 16px rgba(39,116,174,.28)}
+.btn-p:hover{background:var(--blue-dk);transform:translateY(-2px)}
+.btn-s{display:inline-flex;align-items:center;gap:.45rem;border:1.5px solid var(--g100);color:var(--g600);padding:.8rem 1.4rem;border-radius:50px;font-weight:500;font-size:.875rem;text-decoration:none;transition:all .2s;background:#fff}
+.btn-s:hover{border-color:var(--blue-md);color:var(--blue)}
+.trust-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.tbadge{display:inline-flex;align-items:center;gap:.3rem;font-size:.73rem;color:var(--g600);background:#fff;border:1px solid var(--g100);padding:.28rem .7rem;border-radius:50px}
+.tbadge-dot{width:5px;height:5px;border-radius:50%;background:#22c55e}
+
+.hero-vis{position:relative;display:flex;justify-content:center;align-items:center}
+.laptop{background:#fff;border-radius:14px;border:1px solid var(--g100);box-shadow:0 18px 50px rgba(30,41,59,.1);overflow:hidden;width:100%;max-width:400px}
+.laptop-bar{background:var(--g50);padding:9px 12px;display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--g100)}
+.ld{width:9px;height:9px;border-radius:50%}
+.lurl{flex:1;background:#fff;border-radius:50px;font-size:10px;color:var(--g300);padding:3px 9px;margin:0 7px;border:1px solid var(--g100)}
+.lbody{padding:1.25rem}
+.lh{background:var(--blue);border-radius:8px;padding:1rem;margin-bottom:.85rem;color:#fff}
+.lh-logo{font-family:var(--serif);font-size:.85rem;margin-bottom:.35rem}
+.lh-nav{display:flex;gap:.75rem}
+.lh-nav span{font-size:.58rem;opacity:.75}
+.lhero{background:var(--blue-lt);border-radius:8px;padding:1rem;margin-bottom:.85rem}
+.lhero-h{font-family:var(--serif);font-size:.78rem;color:var(--blue-dk);margin-bottom:.35rem;line-height:1.3}
+.lhero-p{font-size:.6rem;color:var(--g600);margin-bottom:.6rem;line-height:1.5}
+.lhero-btn{display:inline-block;background:var(--blue);color:#fff;font-size:.55rem;font-weight:600;padding:.28rem .7rem;border-radius:50px}
+.lcards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.45rem}
+.lcard{background:#fff;border:1px solid var(--g100);border-radius:7px;padding:.6rem}
+.lcard-icon{width:20px;height:20px;background:var(--blue-lt);border-radius:5px;margin-bottom:.3rem;display:flex;align-items:center;justify-content:center}
+.lcard-t{font-size:.55rem;font-weight:600;color:var(--g800);margin-bottom:.2rem}
+.lcard-p{font-size:.5rem;color:var(--g300);line-height:1.4}
+.phone-badge{position:absolute;bottom:-10px;right:-10px;background:#fff;border:1px solid var(--g100);border-radius:12px;padding:.75rem 1rem;box-shadow:0 8px 24px rgba(30,41,59,.1);display:flex;align-items:center;gap:.6rem;min-width:170px}
+.pb-icon{width:32px;height:32px;background:var(--blue-lt);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pb-t{font-size:.72rem;font-weight:600;color:var(--g800)}
+.pb-p{font-size:.62rem;color:var(--g500)}
+
+#results{background:var(--blue);padding:3rem clamp(1.25rem,4vw,3.5rem)}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2rem;max-width:1100px;margin:0 auto;text-align:center}
+.rstat-n{font-family:var(--serif);font-size:2.4rem;color:#fff;line-height:1}
+.rstat-l{font-size:.75rem;color:rgba(255,255,255,.65);margin-top:.3rem;letter-spacing:.04em}
+
+#why{background:var(--g800)}
+#why h2{color:#fff}
+#why .label{color:var(--blue-md)}
+.why-intro p{color:rgba(255,255,255,.65);font-size:.95rem;margin-top:.85rem;line-height:1.8;max-width:560px}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;margin-top:2.75rem}
+.wcard{border:1px solid rgba(255,255,255,.09);border-radius:var(--r);padding:1.6rem;transition:border-color .2s,background .2s}
+.wcard:hover{border-color:var(--blue-md);background:rgba(39,116,174,.07)}
+.wcard-icon{width:40px;height:40px;background:rgba(39,116,174,.18);border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem}
+.wcard h3{font-size:1rem;font-weight:600;color:#fff;margin-bottom:.4rem}
+.wcard p{font-size:.83rem;color:rgba(255,255,255,.55);line-height:1.7}
+
+#services{background:var(--off)}
+.services-intro p{color:var(--g600);font-size:.95rem;margin-top:.85rem;max-width:540px;line-height:1.75}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem;margin-top:2.75rem}
+.scard{background:#fff;border-radius:var(--r);padding:1.75rem;border:1px solid var(--g100);transition:all .25s;position:relative;overflow:hidden}
+.scard::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue);transform:scaleX(0);transition:transform .25s;transform-origin:left}
+.scard:hover{box-shadow:0 8px 28px rgba(30,41,59,.09);transform:translateY(-3px)}
+.scard:hover::after{transform:scaleX(1)}
+.scard-n{font-family:var(--serif);font-size:2.2rem;color:var(--g100);line-height:1;margin-bottom:.9rem}
+.scard h3{font-size:1.05rem;font-weight:600;margin-bottom:.5rem}
+.scard p{font-size:.83rem;color:var(--g600);line-height:1.7;margin-bottom:1.1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{font-size:.68rem;background:var(--blue-lt);color:var(--blue-dk);padding:.18rem .55rem;border-radius:50px;font-weight:500}
+
+#ai{background:#fff}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem}
+@media(max-width:800px){.ai-grid{grid-template-columns:1fr}}
+.ai-cards{display:flex;flex-direction:column;gap:1rem}
+.aicard{background:var(--g50);border-radius:var(--r);padding:1.4rem;border:1px solid var(--g100);display:flex;gap:1rem;align-items:flex-start;transition:border-color .2s}
+.aicard:hover{border-color:var(--blue-md)}
+.aicard-icon{width:38px;height:38px;background:var(--blue-lt);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.aicard h3{font-size:.95rem;font-weight:600;margin-bottom:.3rem}
+.aicard p{font-size:.82rem;color:var(--g600);line-height:1.65}
+.ai-visual{background:var(--g800);border-radius:16px;padding:1.5rem;overflow:hidden}
+.chat-header{display:flex;align-items:center;gap:.6rem;margin-bottom:1.25rem;padding-bottom:.85rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.chat-avatar{width:34px;height:34px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chat-name{font-size:.82rem;font-weight:600;color:#fff}
+.chat-status{font-size:.68rem;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:.3rem}
+.status-dot{width:5px;height:5px;border-radius:50%;background:#22c55e}
+.msg{margin-bottom:.75rem;display:flex;flex-direction:column}
+.msg.bot{align-items:flex-start}
+.msg.user{align-items:flex-end}
+.bubble{padding:.6rem .85rem;border-radius:10px;font-size:.75rem;line-height:1.55;max-width:80%}
+.bot .bubble{background:rgba(255,255,255,.1);color:rgba(255,255,255,.85)}
+.user .bubble{background:var(--blue);color:#fff}
+.typing{display:flex;align-items:center;gap:4px;padding:.55rem .85rem;background:rgba(255,255,255,.1);border-radius:10px;width:fit-content}
+.dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.5);animation:bounce .9s infinite}
+.dot:nth-child(2){animation-delay:.15s}
+.dot:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+
+#portfolio{background:var(--off)}
+.port-intro p{color:var(--g600);font-size:.95rem;margin-top:.85rem;max-width:520px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem;margin-top:2.75rem}
+.pcard{border-radius:var(--r);overflow:hidden;border:1px solid var(--g100);background:#fff;transition:all .25s}
+.pcard:hover{box-shadow:0 12px 36px rgba(30,41,59,.1);transform:translateY(-3px)}
+.pimg{height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.povl{position:absolute;inset:0;background:rgba(39,116,174,.82);opacity:0;transition:opacity .25s;display:flex;align-items:center;justify-content:center}
+.pcard:hover .povl{opacity:1}
+.povl span{color:#fff;font-size:.8rem;font-weight:600;border:1.5px solid #fff;padding:.4rem .9rem;border-radius:50px}
+.pinfo{padding:1.1rem}
+.ptype{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin-bottom:.25rem}
+.pinfo h3{font-size:.95rem;font-weight:600;color:var(--g800)}
+
+#process{background:var(--blue-lt)}
+.proc-head{text-align:center;max-width:480px;margin:0 auto}
+.proc-head p{color:var(--g600);font-size:.95rem;margin-top:.75rem}
+.proc-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin-top:3rem}
+.pstep{padding:1.5rem;text-align:center}
+.pstep-n{width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font-weight:600;font-size:.95rem;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
+.pstep h3{font-size:.95rem;font-weight:600;margin-bottom:.35rem}
+.pstep p{font-size:.78rem;color:var(--g600);line-height:1.6}
+
+#pricing{background:#fff}
+.price-intro p{color:var(--g600);font-size:.95rem;margin-top:.85rem;max-width:520px}
+.pgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;margin-top:2.75rem}
+.prcard{background:#fff;border-radius:var(--r);padding:1.75rem;border:1px solid var(--g100);transition:all .25s;position:relative}
+.prcard.featured{border:2px solid var(--blue);box-shadow:0 8px 32px rgba(39,116,174,.12)}
+.feat-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:.68rem;font-weight:600;padding:.25rem .8rem;border-radius:50px;white-space:nowrap}
+.pr-tier{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:.5rem}
+.pr-price{font-family:var(--serif);font-size:2.2rem;color:var(--g800);line-height:1;margin-bottom:.2rem}
+.pr-price span{font-size:.9rem;font-family:var(--sans);color:var(--g500);font-weight:400}
+.pr-desc{font-size:.8rem;color:var(--g600);margin-bottom:1.25rem;line-height:1.6}
+.pr-items{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.5rem}
+.pr-items li{font-size:.82rem;color:var(--g600);display:flex;align-items:flex-start;gap:.5rem;line-height:1.5}
+.check{width:16px;height:16px;flex-shrink:0;margin-top:1px}
+.pr-btn{width:100%;padding:.75rem;border-radius:50px;font-size:.875rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--sans);border:1.5px solid var(--blue);color:var(--blue);background:transparent}
+.pr-btn:hover{background:var(--blue-lt)}
+.prcard.featured .pr-btn{background:var(--blue);color:#fff}
+.prcard.featured .pr-btn:hover{background:var(--blue-dk)}
+
+#contact{background:var(--g50)}
+.cg{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem;align-items:start}
+@media(max-width:760px){.cg{grid-template-columns:1fr}}
+.ci h2{margin-bottom:.85rem}
+.ci p{color:var(--g600);font-size:.9rem;line-height:1.78;margin-bottom:1.75rem}
+.cdet{display:flex;align-items:center;gap:.65rem;margin-bottom:.85rem;font-size:.85rem;color:var(--g600)}
+.cdet strong{color:var(--g800)}
+.fcard{background:#fff;border-radius:var(--r);border:1px solid var(--g100);padding:1.75rem;box-shadow:0 4px 18px rgba(30,41,59,.05)}
+.fcard h3{font-size:1rem;font-weight:600;margin-bottom:1.4rem;color:var(--g800)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:.85rem}
+@media(max-width:480px){.frow{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.85rem}
+label{font-size:.8rem;font-weight:500;color:var(--g800)}
+input,select,textarea{font-family:var(--sans);font-size:.875rem;padding:.6rem .85rem;border:1.5px solid var(--g100);border-radius:var(--rs);color:var(--g800);background:var(--g50);transition:border-color .2s,background .2s;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--blue-md);background:#fff}
+textarea{resize:vertical;min-height:90px}
+.fsub{width:100%;background:var(--blue);color:#fff;border:none;padding:.85rem;border-radius:50px;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--sans);box-shadow:0 4px 16px rgba(39,116,174,.22)}
+.fsub:hover{background:var(--blue-dk);transform:translateY(-1px)}
+.fnote{font-size:.7rem;color:var(--g300);text-align:center;margin-top:.6rem}
+
+footer{background:var(--g800);color:rgba(255,255,255,.65);padding:2.75rem clamp(1.25rem,4vw,3.5rem) 1.75rem}
+.fg2{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2.5rem;max-width:1100px;margin:0 auto 2rem}
+@media(max-width:600px){.fg2{grid-template-columns:1fr;gap:1.75rem}}
+.fb p{font-size:.82rem;line-height:1.7;margin:.65rem 0 1.1rem;max-width:280px}
+.ucla-badge{display:inline-flex;align-items:center;gap:.45rem;background:rgba(255,209,0,.13);border:1px solid rgba(255,209,0,.28);color:#ffd100;font-size:.72rem;font-weight:600;padding:.35rem .85rem;border-radius:50px;letter-spacing:.04em}
+.fc h4{font-size:.73rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:.85rem}
+.fc a{display:block;font-size:.82rem;color:rgba(255,255,255,.55);text-decoration:none;margin-bottom:.45rem;transition:color .2s}
+.fc a:hover{color:var(--blue-md)}
+.fbot{border-top:1px solid rgba(255,255,255,.08);padding-top:1.25rem;display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;flex-wrap:wrap;gap:.4rem}
+.fbot p{font-size:.75rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">[Your Agency]<b>.</b></a>
+  <div class="nav-links">
+    <a href="#why">Why Us</a>
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#portfolio">Work</a>
+    <a href="#contact" class="nav-btn">Book a Free Call</a>
+  </div>
+  <div class="hbg" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mmenu" id="mm">
+  <a href="#why" onclick="closeMM()">Why Us</a>
+  <a href="#services" onclick="closeMM()">Services</a>
+  <a href="#pricing" onclick="closeMM()">Pricing</a>
+  <a href="#portfolio" onclick="closeMM()">Work</a>
+  <a href="#contact" onclick="closeMM()" class="mm-cta">Book a Free Consultation →</a>
+</div>
+
+<section id="hero">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle2"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><div class="eyebrow-dot"></div>LA's Patient Acquisition Agency</div>
+        <h1>More Patients.<br/><em>Less Effort.</em><br/>Guaranteed.</h1>
+        <p class="hero-sub">We build the complete patient acquisition system for LA doctors, therapists, and dentists — website, SEO, paid ads, and AI agents that work around the clock so you don't have to.</p>
+        <div class="btn-row">
+          <a href="#contact" class="btn-p">Book a Free Consultation →</a>
+          <a href="#services" class="btn-s">See How It Works</a>
+        </div>
+        <div class="trust-row">
+          <div class="tbadge"><div class="tbadge-dot"></div>HIPAA-Ready</div>
+          <div class="tbadge"><div class="tbadge-dot"></div>AI-Powered</div>
+          <div class="tbadge"><div class="tbadge-dot"></div>UCLA Alumni Owned</div>
+          <div class="tbadge"><div class="tbadge-dot"></div>LA Local</div>
+        </div>
+      </div>
+      <div class="hero-vis">
+        <div class="laptop">
+          <div class="laptop-bar">
+            <div class="ld" style="background:#ff5f57"></div>
+            <div class="ld" style="background:#febc2e"></div>
+            <div class="ld" style="background:#28c840"></div>
+            <div class="lurl">drsarahchen-westsidemd.com</div>
+          </div>
+          <div class="lbody">
+            <div class="lh">
+              <div class="lh-logo">Dr. Sarah Chen, MD — Westside Family Practice</div>
+              <div class="lh-nav"><span>About</span><span>Services</span><span>Book Now</span></div>
+            </div>
+            <div class="lhero">
+              <div class="lhero-h">Compassionate Care for Santa Monica & Beyond</div>
+              <div class="lhero-p">Board-certified physician accepting new patients. Same-day appointments available.</div>
+              <div class="lhero-btn">Book Appointment</div>
+            </div>
+            <div class="lcards">
+              <div class="lcard">
+                <div class="lcard-icon"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="4" r="2.5" stroke="#2774AE" stroke-width="1.3"/><path d="M1.5 10c0-2.5 2-3.5 4.5-3.5s4.5 1 4.5 3.5" stroke="#2774AE" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+                <div class="lcard-t">New Patients</div>
+                <div class="lcard-p">Easy online intake</div>
+              </div>
+              <div class="lcard">
+                <div class="lcard-icon"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><rect x="1.5" y="2.5" width="9" height="7" rx="1" stroke="#2774AE" stroke-width="1.3"/><path d="M4 2.5V1.5M8 2.5V1.5M1.5 5.5h9" stroke="#2774AE" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+                <div class="lcard-t">Scheduling</div>
+                <div class="lcard-p">Book 24/7 online</div>
+              </div>
+              <div class="lcard">
+                <div class="lcard-icon"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M6 1.5 7.5 4.5 11 5 8.5 7.5 9 11 6 9.5 3 11l.5-3.5L1 5l3.5-.5Z" stroke="#2774AE" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+                <div class="lcard-t">Reviews</div>
+                <div class="lcard-p">4.9★ Google</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-badge">
+          <div class="pb-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 2h3l1 3-1.5 1c.8 1.6 2 2.8 3.5 3.5L11 8l3 1v3c0 .6-.4 1-1 1C6 13 2 9 2 3c0-.6.4-1 1-1h1Z" stroke="#2774AE" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+          <div>
+            <div class="pb-t">AI Call Agent</div>
+            <div class="pb-p">Booking appt — 11:42 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="results">
+  <div class="results-grid">
+    <div><div class="rstat-n">3×</div><div class="rstat-l">Avg. increase in new inquiries</div></div>
+    <div><div class="rstat-n">48h</div><div class="rstat-l">Demo site turnaround</div></div>
+    <div><div class="rstat-n">24/7</div><div class="rstat-l">AI agents capture leads</div></div>
+    <div><div class="rstat-n">$0</div><div class="rstat-l">Cost to see your demo</div></div>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <div class="why-intro">
+      <div class="label">Why Us</div>
+      <h2>Built for LA Practices.<br/>By Angelenos.</h2>
+      <p>We're two UCLA graduates who understand the LA healthcare market. We don't sell websites — we sell a full system that fills your appointment book.</p>
+    </div>
+    <div class="why-grid">
+      <div class="wcard">
+        <div class="wcard-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2L3 5v5c0 3.5 2.5 6.5 6 7.5 3.5-1 6-4 6-7.5V5L9 2Z" stroke="#5a9dc7" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <h3>HIPAA-Compliant Ready</h3>
+        <p>Every site follows best practices for patient privacy. Secure forms, encrypted contact flows, and privacy-first design built in from day one.</p>
+      </div>
+      <div class="wcard">
+        <div class="wcard-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2C5.7 2 3 4.7 3 8c0 2.3 1.3 4.3 3.2 5.4L9 16l2.8-2.6C13.7 12.3 15 10.3 15 8c0-3.3-2.7-6-6-6Z" stroke="#5a9dc7" stroke-width="1.5"/><circle cx="9" cy="8" r="2" stroke="#5a9dc7" stroke-width="1.5"/></svg></div>
+        <h3>Deep LA Local Knowledge</h3>
+        <p>We know Brentwood from Koreatown from Silver Lake. Hyper-local SEO and copy that resonates with your specific neighborhood and patient base.</p>
+      </div>
+      <div class="wcard">
+        <div class="wcard-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="5" width="12" height="9" rx="2" stroke="#5a9dc7" stroke-width="1.5"/><path d="M6 5V4a3 3 0 0 1 6 0v1" stroke="#5a9dc7" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h3>AI That Never Clocks Out</h3>
+        <p>Our AI chat and call agents qualify leads, answer insurance questions, and book appointments at 2am — capturing patients your competitors miss.</p>
+      </div>
+      <div class="wcard">
+        <div class="wcard-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l1.8 3.6L15 6.4l-3 2.9.7 4.1L9 11.5l-3.7 1.9.7-4.1-3-2.9 4.2-.8L9 2Z" stroke="#5a9dc7" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <h3>UCLA-Rooted Expertise</h3>
+        <p>Analytical, evidence-based approach to every design and marketing decision. We measure what matters: new patient bookings per month.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="services-intro">
+      <div class="label">What We Do</div>
+      <h2>The Complete Patient<br/>Acquisition System</h2>
+      <p>Four integrated services that work together. Start with one, scale to all — each layer compounds the one before it.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="scard"><div class="scard-n">01</div><h3>Website Design</h3><p>Custom, conversion-focused sites built for your specialty. Fast, mobile-first, and designed to turn visitors into booked patients within seconds of landing.</p><div class="tags"><span class="tag">Custom Design</span><span class="tag">Mobile-First</span><span class="tag">Fast Load</span><span class="tag">SSL</span></div></div>
+      <div class="scard"><div class="scard-n">02</div><h3>Local SEO</h3><p>Rank when someone searches "dentist near me" in your neighborhood. Google Business optimization, local citations, schema markup, and ongoing content.</p><div class="tags"><span class="tag">Google Business</span><span class="tag">Local Citations</span><span class="tag">Schema</span><span class="tag">Content</span></div></div>
+      <div class="scard"><div class="scard-n">03</div><h3>Meta Ads</h3><p>Targeted Facebook and Instagram campaigns reaching patients in your zip codes. Retargeting, lead forms, and weekly performance reporting included.</p><div class="tags"><span class="tag">Facebook Ads</span><span class="tag">Instagram</span><span class="tag">Retargeting</span><span class="tag">Reporting</span></div></div>
+      <div class="scard"><div class="scard-n">04</div><h3>AI Agents</h3><p>AI chat widget on your site plus an AI call agent for after-hours. Qualifies patients, answers FAQs, and books directly into your calendar — automatically.</p><div class="tags"><span class="tag">Chat Agent</span><span class="tag">Call Agent</span><span class="tag">Auto-Booking</span><span class="tag">24/7</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap">
+    <div class="label">The Differentiator</div>
+    <h2>Your Practice, Open 24/7</h2>
+    <div class="ai-grid">
+      <div class="ai-cards">
+        <div class="aicard">
+          <div class="aicard-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7l-4 3V5Z" stroke="#2774AE" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+          <div><h3>AI Chat Agent</h3><p>Embedded on your site, it greets visitors, handles insurance questions, and guides them to book — without a single staff member involved.</p></div>
+        </div>
+        <div class="aicard">
+          <div class="aicard-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 2h3l1 3-1.5 1c.8 1.6 2 2.8 3.5 3.5L11 8l3 1v3c0 .6-.4 1-1 1C6 13 2 9 2 3c0-.6.4-1 1-1Z" stroke="#2774AE" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+          <div><h3>AI Call Agent</h3><p>After-hours callers get a natural AI that answers questions, verifies insurance, and books appointments straight into your scheduling system.</p></div>
+        </div>
+        <div class="aicard">
+          <div class="aicard-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2v4M9 12v4M2 9h4M12 9h4" stroke="#2774AE" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="9" r="3" stroke="#2774AE" stroke-width="1.5"/></svg></div>
+          <div><h3>Automated Follow-Up</h3><p>Leads who don't book get an automatic SMS and email sequence. No lead ever falls through the cracks again.</p></div>
+        </div>
+      </div>
+      <div class="ai-visual">
+        <div class="chat-header">
+          <div class="chat-avatar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 13c0-2.8 2.2-4.5 5-4.5s5 1.7 5 4.5" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+          <div><div class="chat-name">Practice Assistant</div><div class="chat-status"><div class="status-dot"></div>Online now</div></div>
+        </div>
+        <div class="msg bot"><div class="bubble">Hi! I'm the virtual assistant for Dr. Chen's office. How can I help you today?</div></div>
+        <div class="msg user"><div class="bubble">Do you accept Blue Shield insurance?</div></div>
+        <div class="msg bot"><div class="bubble">Yes, we accept Blue Shield PPO and HMO plans. Dr. Chen is currently accepting new patients. Would you like to book a visit?</div></div>
+        <div class="msg user"><div class="bubble">Yes, something this week if possible</div></div>
+        <div class="msg bot"><div class="bubble">I have Thursday at 2pm or Friday at 10am available. Which works better for you?</div></div>
+        <div class="msg bot"><div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="wrap">
+    <div class="port-intro">
+      <div class="label">Our Work</div>
+      <h2>Sites That Convert<br/>Visitors Into Patients</h2>
+      <p>Sample builds across the specialties we serve. Every site is designed around one goal: more booked appointments.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pcard"><div class="pimg" style="background:linear-gradient(135deg,#e8f2fb,#c5dff4)"><svg width="170" height="95" viewBox="0 0 170 95" fill="none"><rect x="10" y="10" width="150" height="13" rx="4" fill="#2774AE" opacity=".28"/><rect x="10" y="30" width="90" height="7" rx="3" fill="#2774AE" opacity=".18"/><rect x="10" y="43" width="68" height="5" rx="3" fill="#2774AE" opacity=".12"/><rect x="10" y="56" width="46" height="20" rx="6" fill="#2774AE" opacity=".55"/><rect x="105" y="30" width="55" height="46" rx="8" fill="white" opacity=".65" stroke="#2774AE" stroke-width=".5" stroke-opacity=".25"/><circle cx="132" cy="48" r="13" fill="#2774AE" opacity=".18"/></svg><div class="povl"><span>View Case Study →</span></div></div><div class="pinfo"><div class="ptype">General Practice</div><h3>Westside Family Medicine — Santa Monica</h3></div></div>
+      <div class="pcard"><div class="pimg" style="background:linear-gradient(135deg,#f0faf5,#c3ebd8)"><svg width="170" height="95" viewBox="0 0 170 95" fill="none"><rect x="10" y="10" width="150" height="11" rx="4" fill="#1a7a4a" opacity=".22"/><rect x="10" y="27" width="65" height="52" rx="8" fill="white" opacity=".75" stroke="#1a7a4a" stroke-width=".5" stroke-opacity=".25"/><rect x="85" y="27" width="75" height="24" rx="6" fill="#1a7a4a" opacity=".13"/><rect x="85" y="57" width="75" height="11" rx="4" fill="#1a7a4a" opacity=".09"/><rect x="85" y="73" width="38" height="7" rx="4" fill="#1a7a4a" opacity=".27"/></svg><div class="povl"><span>View Case Study →</span></div></div><div class="pinfo"><div class="ptype">Mental Health</div><h3>Clarity Therapy Group — Silver Lake</h3></div></div>
+      <div class="pcard"><div class="pimg" style="background:linear-gradient(135deg,#fff8f0,#fde4c8)"><svg width="170" height="95" viewBox="0 0 170 95" fill="none"><rect x="10" y="10" width="150" height="75" rx="10" fill="white" opacity=".45"/><rect x="18" y="18" width="55" height="57" rx="6" fill="#d45a10" opacity=".13"/><rect x="82" y="18" width="68" height="11" rx="4" fill="#d45a10" opacity=".18"/><rect x="82" y="35" width="50" height="7" rx="3" fill="#d45a10" opacity=".13"/><rect x="82" y="48" width="38" height="7" rx="3" fill="#d45a10" opacity=".09"/><rect x="82" y="63" width="52" height="9" rx="5" fill="#d45a10" opacity=".32"/></svg><div class="povl"><span>View Case Study →</span></div></div><div class="pinfo"><div class="ptype">Cosmetic Dentistry</div><h3>Smile Studio LA — Beverly Hills</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="proc-head">
+      <div class="label">How It Works</div>
+      <h2>From Cold Call to Live Site in 3 Weeks</h2>
+      <p>A clear, low-friction process designed to get you results fast.</p>
+    </div>
+    <div class="proc-steps">
+      <div class="pstep"><div class="pstep-n">1</div><h3>We Call You First</h3><p>We build a demo site for your practice before we ever speak — so you see the vision, not a pitch deck.</p></div>
+      <div class="pstep"><div class="pstep-n">2</div><h3>Discovery Call</h3><p>30 minutes to understand your goals, patients, and what's leaking revenue right now.</p></div>
+      <div class="pstep"><div class="pstep-n">3</div><h3>Build & Launch</h3><p>Full site, SEO foundation, and any AI agents live within 3 weeks. You review before anything goes public.</p></div>
+      <div class="pstep"><div class="pstep-n">4</div><h3>Grow Together</h3><p>Monthly retainer with clear reporting. You see exactly how many new patients the system is generating.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="price-intro">
+      <div class="label">Pricing</div>
+      <h2>Simple, Transparent Plans</h2>
+      <p>Start with what you need. Scale as you see results. No long-term contracts — just a 30-day pilot to prove it works.</p>
+    </div>
+    <div class="pgrid2">
+      <div class="prcard">
+        <div class="pr-tier">Foundation</div>
+        <div class="pr-price">$800<span>/mo</span></div>
+        <div class="pr-desc">The base layer. A professional site that earns trust and converts visitors.</div>
+        <ul class="pr-items">
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#2774AE" stroke-width="1.3"/><path d="M5 8l2 2 4-4" stroke="#2774AE" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Custom website design</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#2774AE" stroke-width="1.3"/><path d="M5 8l2 2 4-4" stroke="#2774AE" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Hosting + maintenance</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#2774AE" stroke-width="1.3"/><path d="M5 8l2 2 4-4" stroke="#2774AE" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Google Business setup</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#2774AE" stroke-width="1.3"/><path d="M5 8l2 2 4-4" stroke="#2774AE" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Basic local SEO</li>
+        </ul>
+        <button class="pr-btn">Get Started</button>
+      </div>
+      <div class="prcard featured">
+        <div class="feat-badge">Most Popular</div>
+        <div class="pr-tier">Growth</div>
+        <div class="pr-price">$2,200<span>/mo</span></div>
+        <div class="pr-desc">The full organic + paid system. Patients find you everywhere in your neighborhood.</div>
+        <ul class="pr-items">
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#2774AE" stroke-width="1.3"/><path d="M5 8l2 2 4-4" stroke="#2774AE" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Foundation</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#2774AE" stroke-width="1.3"/><path d="M5 8l2 2 4-4" stroke="#2774AE" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Full local SEO management</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#2774AE" stroke-width="1.3"/><path d="M5 8l2 2 4-4" stroke="#2774AE" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Meta Ads management</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#2774AE" stroke-width="1.3"/><path d="M5 8l2 2 4-4" stroke="#2774AE" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Monthly performance report</li>
+        </ul>
+        <button class="pr-btn">Get Started</button>
+      </div>
+      <div class="prcard">
+        <div class="pr-tier">Full System</div>
+        <div class="pr-price">$4,000<span>/mo</span></div>
+        <div class="pr-desc">The complete patient acquisition engine with AI agents that never sleep.</div>
+        <ul class="pr-items">
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#2774AE" stroke-width="1.3"/><path d="M5 8l2 2 4-4" stroke="#2774AE" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Growth</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#2774AE" stroke-width="1.3"/><path d="M5 8l2 2 4-4" stroke="#2774AE" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>AI chat agent</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#2774AE" stroke-width="1.3"/><path d="M5 8l2 2 4-4" stroke="#2774AE" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>AI call agent (after-hours)</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#2774AE" stroke-width="1.3"/><path d="M5 8l2 2 4-4" stroke="#2774AE" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Automated follow-up sequences</li>
+        </ul>
+        <button class="pr-btn">Get Started</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cg">
+      <div class="ci">
+        <div class="label">Get In Touch</div>
+        <h2>See Your Demo.<br/>Free. No Obligation.</h2>
+        <p>We'll build a demo site for your practice this week and walk you through a free audit of what's currently costing you new patients. No pitch, no pressure — just proof.</p>
+        <div class="cdet"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M8.5 1.5C6.1 1.5 4 3.5 4 6c0 3.3 4.5 10 4.5 10S13 9.3 13 6c0-2.5-2.1-4.5-4.5-4.5Z" stroke="#2774AE" stroke-width="1.4"/><circle cx="8.5" cy="6" r="1.5" stroke="#2774AE" stroke-width="1.4"/></svg><span>Based in <strong>Los Angeles, CA</strong> — serving all LA County</span></div>
+        <div class="cdet"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><rect x="2" y="4" width="13" height="9" rx="2" stroke="#2774AE" stroke-width="1.4"/><path d="M2 6.5l6.5 4 6.5-4" stroke="#2774AE" stroke-width="1.4" stroke-linecap="round"/></svg><span><strong>hello@youragency.com</strong></span></div>
+        <div class="cdet"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M3 3h2.5l1.3 3.5L5 8c.8 1.7 3.3 3.3 5 4l1.5-1.8L15 11.5V14c0 .5-.5 1-1 1C7 15 2 10 2 4c0-.5.5-1 1-1Z" stroke="#2774AE" stroke-width="1.4" stroke-linejoin="round"/></svg><span><strong>(310) 555-0192</strong></span></div>
+      </div>
+      <div>
+        <div class="fcard">
+          <h3>Book a Free Consultation</h3>
+          <div class="frow">
+            <div class="fg"><label>First Name</label><input type="text" placeholder="Dr. Sarah"/></div>
+            <div class="fg"><label>Last Name</label><input type="text" placeholder="Chen"/></div>
+          </div>
+          <div class="fg"><label>Email Address</label><input type="email" placeholder="you@yourpractice.com"/></div>
+          <div class="fg"><label>Phone Number</label><input type="tel" placeholder="(310) 555-0000"/></div>
+          <div class="fg"><label>Specialty</label>
+            <select>
+              <option value="">Select your specialty…</option>
+              <option>General / Family Medicine</option>
+              <option>Dentistry / Orthodontics</option>
+              <option>Mental Health / Therapy</option>
+              <option>Dermatology / Aesthetics</option>
+              <option>Chiropractic / Physical Therapy</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg"><label>Tell us about your practice</label><textarea placeholder="Practice location, current website situation, main goals…"></textarea></div>
+          <button class="fsub" id="fsub">Send My Request →</button>
+          <div class="fnote">We typically respond within 4 business hours.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fg2">
+    <div class="fb">
+      <div style="font-family:'DM Serif Display',serif;font-size:1.3rem;color:#fff">[Your Agency]<span style="color:#5a9dc7">.</span></div>
+      <p>The complete patient acquisition system for LA private practices. Website, SEO, Meta Ads, and AI agents — all under one roof.</p>
+      <div class="ucla-badge">🎓 UCLA Alumni Owned &amp; Operated</div>
+    </div>
+    <div class="fc">
+      <h4>Services</h4>
+      <a href="#">Website Design</a>
+      <a href="#">Local SEO</a>
+      <a href="#">Meta Ads</a>
+      <a href="#">AI Agents</a>
+    </div>
+    <div class="fc">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#portfolio">Our Work</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="fbot">
+    <p>© 2025 [Your Agency], LLC. Los Angeles, CA.</p>
+    <p style="font-size:.72rem">Privacy Policy · Terms of Service</p>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.getElementById('mm').classList.toggle('open')}
+function closeMM(){document.getElementById('mm').classList.remove('open')}
+document.getElementById('fsub').addEventListener('click',function(e){
+  e.preventDefault();
+  this.textContent='✓ Sent — We\'ll be in touch within 4 hours!';
+  this.style.background='#16a34a';
+  this.disabled=true;
+});
+</script>
+</body>
+</html>
